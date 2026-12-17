@@ -25,7 +25,7 @@ Prototipo jugable en 2D hecho en Unity a partir de mi escenario pixel art de rui
 1. Unity **6000.6.3f1** (Unity 6).
 2. Abre `Assets/Scenes/MainMenu.unity` y dale a Play.
 
-Para volver a generar la build: menú **Ruinas > 2. Generar build de Windows**. Crea `Builds/Windows/RuinasDeMusgo_Windows.zip`.
+Para generar la build: **File > Build Profiles**, plataforma Windows, **Build**.
 
 ## Organización
 ```
@@ -36,7 +36,7 @@ Assets/
   Fonts/          fuentes pixel y sus licencias
   Prefabs/        Gem.prefab
   Scenes/         MainMenu y Level01
-  Scripts/        scripts del juego (Editor/ guarda el montador de escenas y la build)
+  Scripts/        scripts del juego
   Sprites/UI      botones, paneles, corazones
   Sprites/Items   gemas
 Docs/             listado de recursos externos y sus licencias
