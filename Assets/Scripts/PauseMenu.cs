@@ -17,6 +17,7 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
+        if (IsPaused) MenuUtils.SelectOnKeyboard(firstButton);
         if (!Input.GetKeyDown(KeyCode.Escape)) return;
         if (GameManager.Instance != null && GameManager.Instance.IsOver) return;
         if (IsPaused) Resume(); else Pause();
@@ -29,7 +30,7 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(true);
         AudioManager.Play(Sound.Pause);
         if (AudioManager.Instance != null) AudioManager.Instance.SetMusicMuffled(true);
-        MenuUtils.Select(firstButton);
+        MenuUtils.ClearSelection();
     }
 
     public void Resume()

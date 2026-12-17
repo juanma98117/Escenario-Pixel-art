@@ -8,7 +8,12 @@ public class MainMenu : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1f;
-        MenuUtils.Select(firstButton);
+        MenuUtils.ClearSelection();
+    }
+
+    void Update()
+    {
+        MenuUtils.SelectOnKeyboard(firstButton);
     }
 
     public void Play()

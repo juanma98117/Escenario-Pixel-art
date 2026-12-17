@@ -45,7 +45,13 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (IsOver) return;
+        if (IsOver)
+        {
+            // Lets the keyboard reach the buttons of the end-of-level panels
+            bool won = levelCompletePanel != null && levelCompletePanel.activeSelf;
+            MenuUtils.SelectOnKeyboard(won ? levelCompleteFirstButton : gameOverFirstButton);
+            return;
+        }
         ElapsedTime += Time.deltaTime; // stops by itself while paused (timeScale = 0)
         if (hud != null) hud.SetTime(ElapsedTime);
     }
@@ -105,7 +111,7 @@ public class GameManager : MonoBehaviour
         if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
         AudioManager.Play(sound);
         if (panel != null) panel.SetActive(true);
-        MenuUtils.Select(firstButton);
+        MenuUtils.ClearSelection();
     }
 
     void RefreshHUD()

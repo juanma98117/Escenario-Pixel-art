@@ -21,7 +21,7 @@ public class Gem : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         GetComponent<CircleCollider2D>().isTrigger = true;
         basePos = transform.position;
-        offset = basePos.x; // gems don't all move in sync
+        offset = Mathf.Abs(basePos.x) * 0.7f; // gems don't all move in sync (always positive)
     }
 
     void OnDestroy() { InScene--; }
@@ -31,7 +31,11 @@ public class Gem : MonoBehaviour
         float t = Time.time + offset;
         transform.position = basePos + Vector3.up * Mathf.Sin(t * bobSpeed) * bobHeight;
         if (frames != null && frames.Length > 0)
-            sr.sprite = frames[Mathf.FloorToInt(t * framesPerSecond) % frames.Length];
+        {
+            int frame = Mathf.FloorToInt(t * framesPerSecond) % frames.Length;
+            if (frame < 0) frame += frames.Length;
+            sr.sprite = frames[frame];
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
