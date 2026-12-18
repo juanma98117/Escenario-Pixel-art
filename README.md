@@ -43,4 +43,4 @@ Docs/             listado de recursos externos y sus licencias
 ```
 
 ## Recursos y licencias
-Están todos en [Docs/Recursos_Externos.md](Docs/Recursos_Externos.md). El arte, la música y los sonidos son míos. Las fuentes (Press Start 2P y Silkscreen) tienen licencia SIL Open Font License 1.1.
+Están todos en [Docs/Recursos_Externos.md](Docs/Recursos_Externos.md). La música (Juhani Junkala) y los efectos de sonido (Kenney) tienen licencia CC0, y las fuentes (Press Start 2P y Silkscreen), SIL Open Font License 1.1.
